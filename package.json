@@ -1,12 +1,43 @@
 {
   "name": "phone-number-validation-js",
-  "version": "1.0.4",
-  "description": "Validate phone numbers by country or ISD code",
-  "main": "dist/index.js",
-  "types": "dist/index.d.ts",
+  "version": "2.0.0",
+  "description": "Zero-dependency phone number validation, parsing and formatting for 240+ countries. Works with country code, calling code or full international numbers. ESM + CJS, fully typed.",
+  "type": "module",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      },
+      "require": {
+        "types": "./dist/index.d.cts",
+        "default": "./dist/index.cjs"
+      }
+    },
+    "./package.json": "./package.json"
+  },
   "files": [
-    "dist/**/*"
+    "dist"
   ],
+  "sideEffects": false,
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "build": "tsup",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "check:pkg": "publint && attw --pack .",
+    "prepublishOnly": "npm run lint && npm run typecheck && npm run test && npm run build",
+    "push": "git add . && git commit -m \"update\" && git push origin main"
+  },
   "repository": {
     "type": "git",
     "url": "git+https://github.com/techhoney15/phone-number-validation.git"
@@ -19,74 +50,41 @@
   "license": "MIT",
   "keywords": [
     "phone",
-    "phonecheck",
-    "phone-check",
-    "phone-checker",
-    "phone-check-js",
-    "phoneverify",
-    "phone-verify",
-    "phone-verification",
-    "phonenumber",
-    "phone number validations",
-    "phone number validation",
-    "phone number check",
-    "phone number checker",
-    "phone number verify",
-    "phone number verification",
-    "phone number validator",
-    "phone number validation js",
-    "phone number check js",
-    "phone number checker js",
-    "phone number verify js",
-    "phone number verification js",
-    "phone number validation library",
-    "phone-number-validation-js",
-    "phone-number-validation-js-js",
+    "phone-number",
+    "phone-validation",
     "phone-number-validation",
-    "phone-number-validator",
-    "phone-number-validation-js",
-    "phone-number-checker",
-    "phone-number-format",
-    "phone-validation-lib",
-    "phone-validation-tool",
-    "mobile-number-validator",
-    "validate-mobile-number",
-    "validate-phone",
+    "phone-validator",
     "validate-phone-number",
-    "validate-phone-js",
-    "international-phone-number-validation-js",
+    "mobile-number",
+    "mobile-number-validation",
+    "phone-number-parser",
+    "phone-number-format",
+    "phone-formatter",
+    "e164",
     "international-phone-number",
-    "mobile-phone-validation",
-    "libphonenumber",
-    "libphonenumber-js",
-    "phone-number-utils",
+    "calling-code",
+    "country-code",
+    "dial-code",
+    "country-flag",
+    "libphonenumber-alternative",
+    "form-validation",
     "validator",
-    "validation",
-    "phone input validator",
-    "phone form validation",
-    "phone field validator",
-    "form validator",
-    "form phone validation",
-    "react phone validation",
-    "react-native phone validation",
-    "node phone validation",
-    "nextjs phone validation",
-    "vue phone validation",
-    "javascript phone validation",
-    "typescript phone validation",
-    "npm",
-    "npm phone validator",
-    "npm phone validation package"
+    "react",
+    "react-native",
+    "nextjs",
+    "typescript",
+    "zero-dependency"
   ],
-  "type": "module",
-  "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1",
-    "build": "npx tsc && node dist/index.js",
-    "push": "git add . && git commit -m \"update\" && git push origin main"
-  },
   "devDependencies": {
-    "@types/node": "^24.0.4",
-    "ts-node": "^10.9.2",
-    "typescript": "^5.8.3"
+    "@arethetypeswrong/cli": "^0.18.6",
+    "@eslint/js": "^10.0.1",
+    "@types/node": "^26.6.12",
+    "eslint": "^10.17.0",
+    "prettier": "^3.10.3",
+    "publint": "^0.3.25",
+    "tsup": "^8.5.1",
+    "typescript": "~6.0",
+    "typescript-eslint": "^8.77.0",
+    "vitest": "^4.1.12"
   }
 }

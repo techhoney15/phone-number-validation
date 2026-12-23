@@ -1,9 +1,16 @@
+/** Raw per-country phone metadata shipped with the package. */
 export interface CountryPhoneData {
+  /** ISO 3166-1 alpha-2 code, e.g. `"IN"`. */
   countryCode: string;
+  /** ISO 3166-1 alpha-3 code, e.g. `"IND"`. */
   countryCode3: string;
-  countryCallingCode: string | number;
+  /** International calling code without `+`, e.g. `"91"`. */
+  countryCallingCode: string;
+  /** English country name. */
   countryName: string;
+  /** Allowed leading digits of the national (mobile) number. Empty means no prefix restriction. */
   mobile_begin_with: string[];
+  /** Allowed national number lengths. Empty means no length restriction. */
   phone_number_lengths: number[];
 }
 
@@ -426,8 +433,8 @@ export const countryPhoneData: CountryPhoneData[] = [
     countryCode3: "ALA",
     countryCallingCode: "358",
     countryName: "Åland Islands",
-    mobile_begin_with: ["18"],
-    phone_number_lengths: [6, 7, 8],
+    mobile_begin_with: ["18", "4", "50"],
+    phone_number_lengths: [6, 7, 8, 9, 10],
   },
   {
     countryCode: "AL",
@@ -467,7 +474,7 @@ export const countryPhoneData: CountryPhoneData[] = [
     countryCode3: "ARG",
     countryCallingCode: "54",
     countryName: "Argentina",
-    mobile_begin_with: ["1", "2", "3"], // Same for mobile and landlines
+    mobile_begin_with: ["1", "2", "3", "9"], // Same for mobile and landlines
     phone_number_lengths: [8, 9, 10, 11, 12],
   },
   {
@@ -491,15 +498,15 @@ export const countryPhoneData: CountryPhoneData[] = [
     countryCode3: "ATA",
     countryCallingCode: "672",
     countryName: "Antarctica",
-    mobile_begin_with: [],
-    phone_number_lengths: [],
+    mobile_begin_with: ["1"],
+    phone_number_lengths: [6],
   },
   {
     countryCode: "AG",
     countryCode3: "ATG",
     countryCallingCode: "1",
     countryName: "Antigua and Barbuda",
-    mobile_begin_with: ["2687"],
+    mobile_begin_with: ["2687", "268464"],
     phone_number_lengths: [10],
   },
   {
@@ -516,14 +523,14 @@ export const countryPhoneData: CountryPhoneData[] = [
     countryCallingCode: "43",
     countryName: "Austria",
     mobile_begin_with: ["6"],
-    phone_number_lengths: [10, 11, 12, 13, 14],
+    phone_number_lengths: [7, 8, 9, 10, 11, 12, 13, 14],
   },
   {
     countryCode: "AZ",
     countryCode3: "AZE",
     countryCallingCode: "994",
     countryName: "Azerbaijan",
-    mobile_begin_with: ["10", "50", "51", "55", "60", "70", "77", "99"],
+    mobile_begin_with: ["10", "50", "51", "55", "60", "70", "77", "99", "40", "44", "36554"],
     phone_number_lengths: [9],
   },
   {
@@ -531,18 +538,7 @@ export const countryPhoneData: CountryPhoneData[] = [
     countryCode3: "BDI",
     countryCallingCode: "257",
     countryName: "Burundi",
-    mobile_begin_with: [
-      "71",
-      "72",
-      "75",
-      "76",
-      "77",
-      "79",
-      "29",
-      "61",
-      "68",
-      "69",
-    ],
+    mobile_begin_with: ["71", "72", "75", "76", "77", "79", "29", "61", "68", "69"],
     phone_number_lengths: [8],
   },
   {
@@ -558,8 +554,8 @@ export const countryPhoneData: CountryPhoneData[] = [
     countryCode3: "BEN",
     countryCallingCode: "229",
     countryName: "Benin",
-    mobile_begin_with: ["4", "6", "9"],
-    phone_number_lengths: [8],
+    mobile_begin_with: ["4", "6", "9", "01"],
+    phone_number_lengths: [8, 10],
   },
   {
     countryCode: "BF",
@@ -871,7 +867,7 @@ export const countryPhoneData: CountryPhoneData[] = [
     countryCode3: "CHL",
     countryCallingCode: "56",
     countryName: "Chile",
-    mobile_begin_with: ["9"],
+    mobile_begin_with: ["9", "2", "3", "4", "5", "6", "7", "8"],
     phone_number_lengths: [9],
   },
   {
@@ -1299,7 +1295,7 @@ export const countryPhoneData: CountryPhoneData[] = [
     countryCode3: "GGY",
     countryCallingCode: "44",
     countryName: "Guernsey",
-    mobile_begin_with: ["7508", "7797", "7839", "7911"],
+    mobile_begin_with: ["7508", "7797", "7839", "7911", "7781"],
     phone_number_lengths: [10],
   },
   {
@@ -1339,7 +1335,7 @@ export const countryPhoneData: CountryPhoneData[] = [
     countryCode3: "GMB",
     countryCallingCode: "220",
     countryName: "Gambia",
-    mobile_begin_with: ["7", "9"],
+    mobile_begin_with: ["7", "9", "2", "3", "4", "5", "6", "8"],
     phone_number_lengths: [7],
   },
   {
@@ -1347,8 +1343,8 @@ export const countryPhoneData: CountryPhoneData[] = [
     countryCode3: "GNB",
     countryCallingCode: "245",
     countryName: "Guinea-Bissau",
-    mobile_begin_with: ["5", "6", "7"],
-    phone_number_lengths: [7],
+    mobile_begin_with: ["5", "6", "7", "9"],
+    phone_number_lengths: [7, 9],
   },
   {
     countryCode: "GQ",
@@ -1599,18 +1595,7 @@ export const countryPhoneData: CountryPhoneData[] = [
     countryCode3: "KGZ",
     countryCallingCode: "996",
     countryName: "Kyrgyzstan",
-    mobile_begin_with: [
-      "20",
-      "22",
-      "31258",
-      "312973",
-      "5",
-      "600",
-      "7",
-      "88",
-      "912",
-      "99",
-    ],
+    mobile_begin_with: ["20", "22", "31258", "312973", "5", "600", "7", "88", "912", "99"],
     phone_number_lengths: [9],
   },
   {
@@ -1626,8 +1611,8 @@ export const countryPhoneData: CountryPhoneData[] = [
     countryCode3: "KIR",
     countryCallingCode: "686",
     countryName: "Kiribati",
-    mobile_begin_with: ["9", "30"],
-    phone_number_lengths: [5],
+    mobile_begin_with: ["9", "30", "6", "7"],
+    phone_number_lengths: [5, 8],
   },
   {
     countryCode: "KN",
@@ -1689,8 +1674,8 @@ export const countryPhoneData: CountryPhoneData[] = [
     countryCode3: "LBR",
     countryCallingCode: "231",
     countryName: "Liberia",
-    mobile_begin_with: ["4", "5", "6", "7"],
-    phone_number_lengths: [7, 8],
+    mobile_begin_with: ["4", "5", "6", "7", "2", "3", "8"],
+    phone_number_lengths: [7, 8, 9],
   },
   {
     countryCode: "LY",
@@ -1713,8 +1698,8 @@ export const countryPhoneData: CountryPhoneData[] = [
     countryCode3: "LIE",
     countryCallingCode: "423",
     countryName: "Liechtenstein",
-    mobile_begin_with: ["7"],
-    phone_number_lengths: [7],
+    mobile_begin_with: ["7", "6"],
+    phone_number_lengths: [7, 9],
   },
   {
     countryCode: "LK",
@@ -1977,8 +1962,8 @@ export const countryPhoneData: CountryPhoneData[] = [
     countryCode3: "NFK",
     countryCallingCode: "672",
     countryName: "Norfolk Island",
-    mobile_begin_with: ["5", "8"],
-    phone_number_lengths: [5],
+    mobile_begin_with: ["5", "8", "3", "14"],
+    phone_number_lengths: [5, 6],
   },
   {
     countryCode: "NG",
@@ -2002,7 +1987,7 @@ export const countryPhoneData: CountryPhoneData[] = [
     countryCallingCode: "683",
     countryName: "Niue",
     mobile_begin_with: [],
-    phone_number_lengths: [4],
+    phone_number_lengths: [4, 7],
   },
   {
     countryCode: "NL",
@@ -2237,14 +2222,14 @@ export const countryPhoneData: CountryPhoneData[] = [
     countryCallingCode: "290",
     countryName: "Saint Helena",
     mobile_begin_with: [],
-    phone_number_lengths: [4],
+    phone_number_lengths: [4, 5],
   },
   {
     countryCode: "SJ",
     countryCode3: "SJM",
     countryCallingCode: "47",
     countryName: "Svalbard And Jan Mayen",
-    mobile_begin_with: ["79"],
+    mobile_begin_with: ["79", "4", "9"],
     phone_number_lengths: [8],
   },
   {
@@ -2292,15 +2277,37 @@ export const countryPhoneData: CountryPhoneData[] = [
     countryCallingCode: "378",
     countryName: "San Marino",
     mobile_begin_with: ["3", "6"],
-    phone_number_lengths: [10],
+    phone_number_lengths: [8, 10],
   },
   {
     countryCode: "SO",
     countryCode3: "SOM",
     countryCallingCode: "252",
     countryName: "Somalia",
-    mobile_begin_with: ["61", "62", "63", "65", "66", "68", "69", "71", "90"],
-    phone_number_lengths: [9],
+    mobile_begin_with: [
+      "61",
+      "62",
+      "63",
+      "65",
+      "66",
+      "68",
+      "69",
+      "71",
+      "90",
+      "15",
+      "24",
+      "28",
+      "35",
+      "39",
+      "48",
+      "49",
+      "6",
+      "7",
+      "80",
+      "88",
+      "9",
+    ],
+    phone_number_lengths: [7, 8, 9],
   },
   {
     countryCode: "SX",
@@ -2461,7 +2468,7 @@ export const countryPhoneData: CountryPhoneData[] = [
     countryCallingCode: "676",
     countryName: "Tonga",
     mobile_begin_with: [],
-    phone_number_lengths: [5],
+    phone_number_lengths: [5, 7],
   },
   {
     countryCode: "TT",
@@ -2493,7 +2500,7 @@ export const countryPhoneData: CountryPhoneData[] = [
     countryCallingCode: "688",
     countryName: "Tuvalu",
     mobile_begin_with: [],
-    phone_number_lengths: [5],
+    phone_number_lengths: [5, 6, 7],
   },
   {
     countryCode: "TW",
@@ -2524,18 +2531,7 @@ export const countryPhoneData: CountryPhoneData[] = [
     countryCode3: "UKR",
     countryCallingCode: "380",
     countryName: "Ukraine",
-    mobile_begin_with: [
-      "39",
-      "50",
-      "63",
-      "66",
-      "67",
-      "68",
-      "73",
-      "75",
-      "77",
-      "9",
-    ],
+    mobile_begin_with: ["39", "50", "63", "66", "67", "68", "73", "75", "77", "9"],
     phone_number_lengths: [9],
   },
   // {countryCode: "UM", countryCode3: "UMI", countryCallingCode: "", countryName: "United States Minor Outlying Islands", mobile_begin_with: [], phone_number_lengths: []},
@@ -2560,8 +2556,8 @@ export const countryPhoneData: CountryPhoneData[] = [
     countryCode3: "VAT",
     countryCallingCode: "39",
     countryName: "Holy See (Vatican City State)",
-    mobile_begin_with: ["31"],
-    phone_number_lengths: [9],
+    mobile_begin_with: ["31", "3"],
+    phone_number_lengths: [9, 10],
   },
   {
     countryCode: "VC",

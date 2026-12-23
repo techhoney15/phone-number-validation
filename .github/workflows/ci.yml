@@ -1,0 +1,65 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: Test (Node ${{ matrix.node }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        node: [20, 22, 24, 26]
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: ${{ matrix.node }}
+          cache: npm
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run build
+      - run: npm run check:pkg
+
+  node18-smoke:
+    name: Smoke test built output (Node 18)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      # The dev toolchain needs a modern Node, so build first ...
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      # ... then switch to Node 18 and load the published entry points via package self-reference.
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 18
+      - name: require() (CommonJS)
+        run: |
+          node -e "
+            const m = require('phone-number-validation-js');
+            const ok = m.default({ phone: '+14165550123' }).status
+              && m.validatePhoneNumber({ countryCode: 'in', phone: '98765 43210' }).status
+              && m.formatPhoneNumber('07700 900123', 'E164', 'GB') === '+447700900123';
+            if (!ok) { console.error('CJS smoke test failed'); process.exit(1); }
+          "
+      - name: import (ESM)
+        run: |
+          node --input-type=module -e "
+            import validatePhoneNumber, { isValidPhoneNumber, getCountryData } from 'phone-number-validation-js';
+            const ok = validatePhoneNumber({ phone: '+919876543210' }).status
+              && isValidPhoneNumber('07700 900123', 'GB')
+              && getCountryData('+1', 'ca').status;
+            if (!ok) { console.error('ESM smoke test failed'); process.exit(1); }
+          "
